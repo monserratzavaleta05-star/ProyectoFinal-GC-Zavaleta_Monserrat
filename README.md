@@ -1,45 +1,44 @@
-# ProyectoFinal-GC-Zavaleta_Monserrat
-Repositorio donde se encontrara todo lo de mi proyecto
+# BILLY BILLY - Casa Embrujada 
 
-# BILLY BILLY ------ Casa Embrujada 
+Aplicacion en lenguaje C con raylib** y OpenGL muestra el rostro del villano y un personaje principal, ambientado en una casa embrujada
 
-Videojuego  en lenguaje C con Raylib y **rlgl**, dentro de una casa embrujada con dos niveles donde la protagonista debe recolectar monedas, esquivar trampas y derrotar al villano final.
+## Estructura 
 
-## Estructura del Repositorio
+- `src/`: Codigo fuente  (`main.c`, `estructuras.h`, `estructuras.c`, `villano.h`, `villano.c`).
+- `assets/`: Recursos (imagen).
+- `doc/`: Documentacion del proyecto.
+- `bin/`: Ejecutable .
 
-```text
-├── src/
-│   ├── main.c          # cámara, escena 3D, iluminación, cinemática 
-│   ├── villano.c       # Grafo del villano, expresiones, flechas
-│   ├── villano.h       # Prototipos del villano
-│   ├── estructuras.c   # Implementación de estructura de datos
-│   └── estructuras.h   # funciones de estructuras de datos
-├── build/
-│   └── build.sh        # Script de compilación para macOS
-├── assets/             # Recursos visuales / capturas de apoyo
-├── doc/                # documento del proyecto
-└── README.md
+
+## Requisitos y Dependencias
+
+- Compilador Clang en macOS.
+- Biblioteca raylib instalada (`brew install raylib` en macOS ).
+- `pkg-config`.
+
+## Instrucciones de Compilacion y Ejecucion
+
+### En macOS (se usa Homebrew)
+```bash
+mkdir -p bin
+gcc src/main.c src/estructuras.c src/villano.c -o bin/billy_billy $(pkg-config --cflags --libs raylib) -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo -lm
+./bin/billy_billy
 ```
 
 
-## Controles
+## Controles del Sistema
 
-### Menú Principal
-* **`[1]`**: Iniciar la historia.
-* **`[2]`**: Iniciar partida .
-* **`[ESC]`**: Salir del programa.
 
-### Cinemática
-* **`[P]`**: Pausar / Reanudar.
-* **`[R]`**: Reiniciar  desde el inicio.
-* **`[C]`**: Saltar cinemática y entrar a combate.
-
-### Combate y Exploración
-* **`[W][A][S][D]`** o **Flechas**: Mover a la protagonista.
-* **`[ESPACIO]`**: Saltar.
-* **`[F]`** o **Clic Izquierdo**: Golpear al villano.
-* **`[+]` / `[-]`**: Aumentar o disminuir intensidad de la luz focal.
-* **`[1]` - `[5]`**: Cambiar expresión facial del villano .
-* **`[M]`**: Alternar modo sólido / alámbrico del villano.
-* **`[P]`**: Pausar partida.
-* **`[R]`**: Reiniciar partida en pantalla de Victoria o Derrota.
+| :--- | :--- |
+| `[1]` (Menu) | Iniciar  historia |
+| `[2]` (Menu) | Iniciar partida  |
+| `[W][A][S][D]` / Mover al personaje  |
+| `[ESPACIO]` | Saltar |
+| `[F]`  Atacar al villano |
+| `[+]` / `[-]` | Aumentar o disminuir intensidad de la luz  |
+| `[V]` | Alternar camara entre Proyeccion Perspectiva y Ortografica |
+| `[1]` - `[5]` - Cambiar expresion facial del villano |
+| `[M]`  modo solido y alambrico |
+| `[P]` | Pausar / Reanudar |
+| `[R]` | Reiniciar partida |
+| `[C]` | ir directamente al combate |
