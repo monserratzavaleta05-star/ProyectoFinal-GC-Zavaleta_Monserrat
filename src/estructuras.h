@@ -1,62 +1,81 @@
 #ifndef ESTRUCTURAS_H
 #define ESTRUCTURAS_H
 
-#define PANTALLA_MENU       0
-#define PANTALLA_CINEMATICA 1
-#define PANTALLA_COMBATE    2
-#define PANTALLA_PAUSA      3
-#define PANTALLA_VICTORIA   4
-#define PANTALLA_DERROTA    5
+#include <stdlib.h>   
+#include "raylib.h"
 
-#define MAX_PILA 16
-#define MAX_COLA 16
+#define MAX_PILA 10   
 
-typedef struct {
+typedef struct Moneda
+{
+    Vector3 posicion;
+    struct Moneda *sig;
+} Moneda;
+
+typedef struct Sierra
+{
+    Vector3 posicion;
+    float giro;               
+    struct Sierra *sig;
+} Sierra;
+
+typedef struct
+{
     int datos[MAX_PILA];
-    int top;
+    int tope;              
 } PilaEstados;
 
-typedef struct {
-    int id;
-    char escena[64];
-} EventoEscena;
+typedef struct Escena
+{
+    int numero;                    
+    float duracion;                
+    Vector3 camara_inicio;         
+    Vector3 camara_fin;            
+    Vector3 objetivo_inicio;       
+    Vector3 objetivo_fin;          
+    const char *quien_habla;       
+    const char *subtitulo;         
+    int expresion_villano;         
+    struct Escena *sig;            
+} Escena;
 
-typedef struct {
-    EventoEscena datos[MAX_COLA];
-    int inicio;
-    int final;
+typedef struct
+{
+    Escena *frente;
+    Escena *final;
     int cantidad;
-} ColaEventos;
+} ColaEscenas;
 
-typedef struct NodoObjetoTrampa {
-    float x;
-    float y;
-    float z;
-    int tipo;
-    int activo;
-    struct NodoObjetoTrampa *sig;
-} NodoObjetoTrampa;
-
-typedef struct NodoDialogo {
-    char subtitulos[128];
-    int persona_hablante;
-    struct NodoDialogo *izq;
-    struct NodoDialogo *der;
+typedef struct NodoDialogo
+{
+    const char *quien_habla;
+    const char *texto;
+    int expresion_villano;          
+    struct NodoDialogo *izquierdo;
+    struct NodoDialogo *derecho;
 } NodoDialogo;
 
-void pila_init(PilaEstados *p);
-void pila_push(PilaEstados *p, int estado);
-int pila_pop(PilaEstados *p);
-int pila_top(PilaEstados *p);
+Moneda *agregar_moneda_a_lista(Moneda *lista, Vector3 posicion);
+Moneda *quitar_moneda_de_lista(Moneda *lista, Moneda *quitar);
+Moneda *borrar_lista_de_monedas(Moneda *lista);
 
-void cola_init(ColaEventos *c);
-void cola_encolar(ColaEventos *c, int id, const char *escena);
-int cola_desencolar(ColaEventos *c, EventoEscena *salida);
+Sierra *agregar_sierra_a_lista(Sierra *lista, Vector3 posicion);
+Sierra *quitar_sierra_de_lista(Sierra *lista, Sierra *quitar);
+Sierra *borrar_lista_de_sierras(Sierra *lista);
 
-NodoObjetoTrampa* lista_agregar(NodoObjetoTrampa *cabeza, float x, float y, float z, int tipo);
-void lista_liberar(NodoObjetoTrampa *cabeza);
+void iniciar_pila(PilaEstados *pila);
+void meter_estado_en_pila(PilaEstados *pila, int estado);   
+int  sacar_estado_de_pila(PilaEstados *pila);               
+int  ver_estado_actual(PilaEstados *pila);                  
+int  ver_estado_anterior(PilaEstados *pila);                
 
-NodoDialogo* crear_nodo_dialogo(const char *subtitulos, int persona_hablante);
-void liberar_dialogo(NodoDialogo *raiz);
+void iniciar_cola(ColaEscenas *cola);
+void meter_escena_en_cola(ColaEscenas *cola, Escena datos);
+int  sacar_escena_de_cola(ColaEscenas *cola, Escena *salida);  
+void vaciar_cola(ColaEscenas *cola);
+
+NodoDialogo *crear_nodo_dialogo(const char *quien_habla, const char *texto, int expresion_villano);
+void liberar_arbol_dialogo(NodoDialogo *raiz);
 
 #endif
+
