@@ -20,7 +20,6 @@ typedef struct
     int expresion_actual;      
     float tiempo_expresion;    //tiempo en lo que mantiene una expresion
     float tiempo_sierra;       //cuanto tardara en tirar la siguiente sierra
-    float tiempo_flotar;       //mantener al villano flottando
     int pelea_activa;          
 } Villano;
 
