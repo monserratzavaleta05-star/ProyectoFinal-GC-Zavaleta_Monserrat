@@ -15,9 +15,9 @@ int fin_cinematica = 0;
 int tv_encendida = 0;
 Camera3D camara_cinematica = { 0 };
 NodoDialogo *arbol_dialogo = NULL;           
-NodoDialogo *nodo_dialogo = NULL;            /
+NodoDialogo *nodo_dialogo = NULL;
 
-#define CARA (Vector3){ POSICION_TV_X, 4.6f, 0.0f }   // determina dónde flota Billy 
+#define CARA (Vector3){ POSICION_TV_X, 0.95f * ESCALA_VILLANO, 0.0f }   // determina dónde está Billy 
 
 // mostrara las escenas en orden por medio de una cola, son seis escenas
 void llenar_cola_de_escenas(void)
@@ -29,11 +29,11 @@ void llenar_cola_de_escenas(void)
         "MONSE", "Donde estoy...? Hay alguien aqui?", EXPRESION_NEUTRO, NULL });
     meter_escena_en_cola(&cola_escenas, (Escena){ 2, (Vector3){ tv - 20, 2.5f, 6 }, (Vector3){ tv - 10, 2.5f, 6 }, (Vector3){ tv - 14, 1.6f, 0 }, (Vector3){ tv - 4, 1.6f, 0 },
         "MONSE", "Una television...?", EXPRESION_NEUTRO, NULL });
-    meter_escena_en_cola(&cola_escenas, (Escena){ 3, (Vector3){ c.x, 4.8f, 12 }, (Vector3){ c.x, 4.6f, 8 }, c, c,
+    meter_escena_en_cola(&cola_escenas, (Escena){ 3, (Vector3){ c.x, c.y, 12 }, (Vector3){ c.x, c.y, 8 }, c, c,
         "BILLY", "Hola, Monse... quiero jugar un juego.", EXPRESION_NEUTRO, NULL });
     meter_escena_en_cola(&cola_escenas, (Escena){ 4, c, c, c, c,
         "BILLY", "Anoche te divertiste mucho... ahora estas en mi casa y el camino esta lleno de trampas.", EXPRESION_FELIZ, NULL });
-    meter_escena_en_cola(&cola_escenas, (Escena){ 5, (Vector3){ c.x, 4.7f, 9 }, (Vector3){ c.x, 4.6f, 8 }, c, c,
+    meter_escena_en_cola(&cola_escenas, (Escena){ 5, (Vector3){ c.x, c.y, 9 }, (Vector3){ c.x, c.y, 8 }, c, c,
         "BILLY", "", EXPRESION_FELIZ, NULL });
     meter_escena_en_cola(&cola_escenas, (Escena){ 6, (Vector3){ tv - 12, 6, 22 }, (Vector3){ tv - 40, 9, 34 }, (Vector3){ tv - 6, 3, 0 }, (Vector3){ tv - 35, 3, 0 },
         "", "", EXPRESION_MALO, NULL });
@@ -87,7 +87,7 @@ void mover_camara(float t)
     if (escena_actual.numero == 4)
     {
         float angulo = Lerp(-60.0f, 60.0f, t) * DEG2RAD;       
-        camara_cinematica.position = (Vector3){ POSICION_TV_X + sinf(angulo) * 8.0f, 5.0f, cosf(angulo) * 8.0f };
+        camara_cinematica.position = (Vector3){ POSICION_TV_X + sinf(angulo) * 8.0f, CARA.y, cosf(angulo) * 8.0f };
         camara_cinematica.target = CARA;
     }
     else
@@ -104,7 +104,6 @@ void hacer_acciones_de_escena(float segundos)
     monse.corriendo = 0;
     monse.giro_cabeza = 0.0f;
     tv_encendida = 1;
-    villano.posicion.y = 4.6f + sinf(segundos * 1.5f) * 0.3f;   // Billy flota 
     if (n == 1)
     {
         tv_encendida = 0;
