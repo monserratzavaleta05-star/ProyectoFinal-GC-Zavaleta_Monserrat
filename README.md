@@ -1,44 +1,78 @@
-# BILLY BILLY - Casa Embrujada 
+# Billy Billy
 
-Aplicacion en lenguaje C con raylib** y OpenGL muestra el rostro del villano y un personaje principal, ambientado en una casa embrujada
+Juego de plataformas en 2.5D  hecho en C con raylib.
 
-## Estructura 
+Monse despierta después de una fiesta en una casa abandonada en la cual ve una televisión vieja se enciende y aparece Billy, un muñeco de terror que quiere jugar un juego para lograr escapar, Monse tiene que cruzar un pasillo lleno de picos y vencerlo.
 
-- `src/`: Codigo fuente  (`main.c`, `estructuras.h`, `estructuras.c`, `villano.h`, `villano.c`).
-- `assets/`: Recursos (imagen).
-- `doc/`: Documentacion del proyecto.
-- `bin/`: Ejecutable .
+## Estructura del repositorio
 
-
-## Requisitos y Dependencias
-
-- Compilador Clang en macOS.
-- Biblioteca raylib instalada (`brew install raylib` en macOS ).
-- `pkg-config`.
-
-## Instrucciones de Compilacion y Ejecucion
-
-### En macOS (se usa Homebrew)
-```bash
-mkdir -p bin
-gcc src/main.c src/estructuras.c src/villano.c -o bin/billy_billy $(pkg-config --cflags --libs raylib) -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo -lm
-./bin/billy_billy
+```
+billy_billy/
+├── src/          Código fuente (.c y .h)
+├── assets/       Texturas 
+├── doc/          Diagramas y lista de requisitos
+├── build/        build.sh 
+└── README.md
 ```
 
+## 1. Clonar
 
-## Controles del Sistema
+```bash
+git clone <URL-DEL-REPOSITORIO>
+cd billy_billy
+```
 
+## 2. Instalar dependencias 
 
-| :--- | :--- |
-| `[1]` (Menu) | Iniciar  historia |
-| `[2]` (Menu) | Iniciar partida  |
-| `[W][A][S][D]` / Mover al personaje  |
-| `[ESPACIO]` | Saltar |
-| `[F]`  Atacar al villano |
-| `[+]` / `[-]` | Aumentar o disminuir intensidad de la luz  |
-| `[V]` | Alternar camara entre Proyeccion Perspectiva y Ortografica |
-| `[1]` - `[5]` - Cambiar expresion facial del villano |
-| `[M]`  modo solido y alambrico |
-| `[P]` | Pausar / Reanudar |
-| `[R]` | Reiniciar partida |
-| `[C]` | ir directamente al combate |
+```bash
+brew install raylib pkg-config
+```
+
+## 3. Compilar y ejecutar
+
+Solo la primera vez, dale permiso de ejecución al script:
+
+```bash
+chmod +x build/build.sh
+```
+
+`chmod +x` marca el archivo como "ejecutable". Sin ese permiso, macOS responde `permission denied`.
+
+Después, cada vez que quieras compilar y jugar:
+
+```bash
+./build/build.sh
+```
+
+El script compila todos los `.c` de `src/` con `clang` y raylib, y abre el juego. Para jugar sin recompilar, usa `./build/billy_billy`.
+
+## Controles
+
+| Dónde | Tecla | Acción |
+|---|---|---|
+| Menú | Flechas arriba / abajo | 
+| Menú | ENTER | Elegir |
+| Cinemática | P | Pausar / reanudar |
+| Cinemática | R | Reiniciar la cinemática |
+| Cinemática | ENTER | Saltar al juego |
+| Cinemática | 1 / 2 | Elegir respuesta (escena 5) |
+| Cinemática | ESC | Regresar al menú |
+| Juego | A / D o flechas | Moverse |
+| Juego | ESPACIO | Saltar |
+| Juego | J | Golpear |
+| Juego | P | Pausar / reanudar |
+| Juego | O | Cambiar cámara perspectiva / ortográfica |
+| Juego | ESC | Regresar al menú |
+| Victoria | ENTER | Regresar al menú |
+| Game Over | ENTER / ESC | Reintentar / regresar al menú |
+
+## Archivos de código
+
+| Archivo | Qué hace |
+|---|---|
+| `src/main.c` | Ventana, ciclo principal, máquina de estados con pila, cámara del juego |
+| `src/monse.c` | Monse modelo principal, movimiento, salto, animación y choques |
+| `src/villano.c` | Rostro del villano grafo, malla, normales, textura, expresiones y sierras |
+| `src/escenario.c` | Pasillo, plataformas, picos, monedas, TV, texturas, luces y materiales |
+| `src/cinematica.c` | Escenas en cola, cámara, subtítulos y árbol de diálogo |
+| `src/estructuras.c` | Lista, pila, cola y árbol |
