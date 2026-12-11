@@ -12,7 +12,7 @@
 #define EXPRESION_TRISTE   3
 #define EXPRESION_MALO     4
 //define la altura del villano basandose en lo que yo mido a tres veces mas q yo
-#define ESCALA_VILLANO(TAMANO_VILLANO * ALTURA_MONSE / 1.9f)
+#define ESCALA_VILLANO (TAMANO_VILLANO * ALTURA_MONSE / 1.9f)
 
 typedef struct
 {
@@ -32,7 +32,7 @@ void reiniciar_villano(void); //reiniciar de todo a su posicion inicial
 
 void cambiar_expresion_villano(int nueva); //guarda la expresion destino
 void actualizar_morphing_villano(float dt);   // acerca los vértices al destino 
-void actualizar_pelea_villano(float dt);   //flotar, sierras y expresiones 
+void actualizar_pelea_villano(float dt);   // sierras y expresiones 
 void golpear_villano(void);   //yo le quito vida
 BoundingBox obtener_caja_villano(void);   //caja de choque 
 void dibujar_villano(Vector3 posicion, float escala);   //dibuja la cara con luz 
